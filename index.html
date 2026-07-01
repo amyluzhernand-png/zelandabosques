@@ -1,0 +1,255 @@
+<!DOCTYPE HTML>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un viaje a la naturaleza</title>
+    <style>
+        body {
+            background-color: #e8f5e9;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            background: white;
+            padding: 30px;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: rgb(91, 98, 166);
+            font-style: italic;
+        }
+        h2 {
+            color: #2e7d32;
+        }
+        p {
+            line-height: 1.6;
+            text-align: justify;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .bd-seccion {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .form-panel {
+            margin-bottom: 20px;
+        }
+        .campo {
+            margin-bottom: 15px;
+        }
+        .campo label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .opciones {
+            margin: 10px 0;
+        }
+        .opciones label {
+            margin-right: 15px;
+        }
+        .botones-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        .btn-firebase {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #ffca28;
+            color: #000;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .btn-firebase:hover {
+            background-color: #ffa000;
+        }
+        .grid-respuestas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .ficha-respuesta {
+            background: white;
+            padding: 15px;
+            border-left: 4px solid #5b62a6;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1><em>"Un bosque de jade en Nueva Zelanda"</em></h1>
+    
+    <p>
+        La localidad de Karamea es, con solo 650 habitantes y asomada al mar de 
+        Tasmania, uno de los rincones más remotos de Nueva Zelanda. Uno de sus 
+        grandes atractivos es el Heaphy Track, el sendero de largo recorrido que se adentra en el
+        <i>Parque Nacional Kahurangi</i>. El segundo más grande a lo largo de 78,4 kilómetros. 
+        No es necesario caminar los 4 o 6 días requeridos para completar el sendero si lo que se busca es disfrutar de la exuberancia del bosque tropical. 
+        Durante el camino se pasa junto a helechos arborescentes, como coníferas neozelandesas o podocarpos, hayas rojas, palmeras nikau y, en verano, orquídeas que florecen al pie de los árboles. 
+        El frondoso sotobosque es un confortable refugio para el kiwi y el weka, dos de las especies de aves no voladoras más singulares de Nueva Zelanda. 
+        El Heaphy Track fue abierto en 1860 por los buscadores de oro como vía de comunicación con el mar, pero ya hacía siglos que los maoríes se adentraban por esta senda en busca de pounamu, una variedad de jade con la que elaboraban desde herramientas y armas hasta delicados ornamentos.
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=800&q=80" alt="Bosque de Nueva Zelanda">
+
+    <br>
+    <a href="https://sql-editor.programiz.com/" target="_blank">Base de datos</a>
+
+    <h2>"Animales del bosque de Nueva Zelanda"</h2>
+    <ul>
+        <li>Kakapo</li>
+        <li>Kea</li>
+        <li>Cucaburra</li>
+        <li>Charrán Ártico</li>
+    </ul>
+
+    <div class="bd-seccion">
+        <h3>Encuesta de Expedición</h3>
+        
+        <div class="form-panel">
+            <div class="campo">
+                <label for="nombreUsuario">Tu Nombre Completo:</label>
+                <input type="text" id="nombreUsuario" placeholder="Escribe tu nombre...">
+            </div>
+
+            <div class="campo">
+                <label>¿Te gustaría explorar los bosques de Nueva Zelanda?</label>
+                <div class="opciones">
+                    <label><input type="radio" name="respuestaBosque" value="Sí, me encantaría" checked> Sí, me encantaría</label>
+                    <label><input type="radio" name="respuestaBosque" value="No me llama la atención"> No me llama la atención</label>
+                    <label><input type="radio" name="respuestaBosque" value="Tal vez en el futuro"> Tal vez en el futuro</label>
+                </div>
+            </div>
+
+            <div class="botones-container">
+                <button id="btnVincular">Enviar Datos</button>
+                <a href="https://console.firebase.google.com/u/7/project/zelandaarboles/firestore/databases/-default-/data/~2Frespuestas_bosque" target="_blank" class="btn-firebase">Consola Firebase</a>
+            </div>
+        </div>
+
+        <h4>Respuestas del Servidor:</h4>
+        <div id="resultado" class="grid-respuestas"></div>
+    </div>
+</div>
+
+<script>
+    const arboles = ["Kauri", "Pohutukawa", "Rimu"];
+    console.log("Primer árbol:", arboles[0]);
+    arboles.push("Totara");
+    arboles.unshift("Nikau");
+    arboles.pop();
+    const eliminado = arboles.shift();
+    console.log("Cantidad de árboles:", arboles.length);
+    console.log("--- Inventario del Bosque ---");
+    arboles.forEach((arbol, indice) => {
+        console.log(`${indice + 1}. ${arbol}`);
+    });
+</script>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyALtuJk6prss5SaAxOIpKFZGmNNHvmLpww",
+        authDomain: "zelandaarboles.firebaseapp.com",
+        projectId: "zelandaarboles",
+        storageBucket: "zelandaarboles.firebasestorage.app",
+        messagingSenderId: "610878166077",
+        appId: "1:610878166077:web:a35143117f401c9b844654",
+        measurementId: "G-GBQ6SR3Y8Z"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    
+    function escucharEncuesta() {
+        const areaDisplay = document.getElementById('resultado');
+        
+        onSnapshot(collection(db, "respuestas_bosque"), (snapshot) => {
+            areaDisplay.innerHTML = "";
+            
+            if(snapshot.empty) {
+                areaDisplay.innerHTML = `<p style="color:#777; font-style:italic;">No hay respuestas registradas.</p>`;
+                return;
+            }
+
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                areaDisplay.innerHTML += `
+                    <div class="ficha-respuesta">
+                        <strong>Nombre:</strong> ${data.usuario} <br>
+                        <strong>Respuesta:</strong> ${data.interes}
+                    </div>
+                `;
+            });
+        });
+    } 
+
+    async function guardarRespuesta() {
+        const txtNombre = document.getElementById('nombreUsuario');
+        const radioSeleccionado = document.querySelector('input[name="respuestaBosque"]:checked');
+        
+        if(txtNombre.value.trim() === "") {
+            alert("Por favor introduce tu nombre.");
+            return;
+        }
+        
+        try {
+            await addDoc(collection(db, "respuestas_bosque"), {
+                usuario: txtNombre.value.trim(),
+                interes: radioSeleccionado.value,
+                timestamp: new Date()
+            });
+            txtNombre.value = ""; 
+        } catch (error) {
+            console.error("Error al inyectar datos: ", error);
+        }
+    }
+
+    document.getElementById("btnVincular").addEventListener("click", guardarRespuesta);
+    escucharEncuesta();
+</script>
+
+</body>
+</html>
